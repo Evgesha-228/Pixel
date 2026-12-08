@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piksel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cover">
+        <div class="cover-content">
+            <div class="logo">
+                <svg width="64" height="64" viewBox="0 0 8 8" aria-label="Логотип Piksel">
+                    <rect x="0" y="0" width="3" height="3" fill="#4fc3f7"/>
+                    <rect x="5" y="0" width="3" height="3" fill="#f44336"/>
+                    <rect x="0" y="5" width="3" height="3" fill="#ffd54f"/>
+                    <rect x="5" y="5" width="3" height="3" fill="#66bb6a"/>
+                    <rect x="2.5" y="2.5" width="3" height="3" fill="#ffffff"/>
+                </svg>
+            </div>
+            <h1 class="title">Piksel</h1>
+            <p class="description">
+                Простой редактор пиксель-арта прямо в браузере.
+                Рисуйте, стирайте, сохраняйте — без установки программ.
+            </p>
+            <button class="btn-main">Открыть редактор</button>
+        </div>
+    </header>
+
+    <section class="editor" id="editor">
+        <div class="toolbar">
+            <button class="tool active" data-tool="brush">Кисть</button>
+            <button class="tool" data-tool="eraser">Ластик</button>
+            <button class="tool" data-tool="fill">Заливка</button>
+            <button class="tool" data-tool="picker">Пипетка</button>
+            <button class="tool clear-btn">Очистить</button>
+            <button class="tool save-btn">Сохранить</button>
+            <button class="tool download-btn">Скачать</button>
+            <div class="palette">
+                <div class="color-preview" id="color-preview"></div>
+                <div class="sliders">
+                    <div class="slider-row">
+                        <span>Тон</span>
+                        <input type="range" id="hue-slider" min="0" max="360" value="197">
+                    </div>
+                    <div class="slider-row">
+                        <span>Насыщ.</span>
+                        <input type="range" id="sat-slider" min="0" max="100" value="95">
+                    </div>
+                    <div class="slider-row">
+                        <span>Яркость</span>
+                        <input type="range" id="light-slider" min="0" max="100" value="65">
+                    </div>
+                </div>
+            </div>
+            <div class="size-block">
+                <label for="size-select">Размер:</label>
+                <select id="size-select">
+                    <option value="32">32 × 32</option>
+                    <option value="64">64 × 64</option>
+                    <option value="128">128 × 128</option>
+                    <option value="256">256 × 256</option>
+                    <option value="512">512 × 512</option>
+                    <option value="1024">1024 × 1024</option>
+                </select>
+            </div>
+        </div>
+        <div class="canvas"></div>
+        <div class="gallery">
+            <h3>Сохранённые работы</h3>
+            <div class="gallery-list" id="gallery-list"></div>
+        </div>
+    </section>
+
+    <section class="info" id="info">
+        <h2>Что умеет Piksel</h2>
+        <div class="features">
+            <div class="feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="#4fc3f7"/>
+                </svg>
+                <h3>Рисование по клеткам</h3>
+                <p>Выбирайте цвет и закрашивайте пиксели кликами мыши — как в тетради в клетку, только удобнее.</p>
+            </div>
+            <div class="feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z" fill="#4fc3f7"/>
+                </svg>
+                <h3>Сохранение работ</h3>
+                <p>Готовый рисунок можно скачать одной кнопкой и поделиться им с друзьями.</p>
+            </div>
+            <div class="feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16.56 8.94 7.62 0 6.21 1.41l2.66 2.66-6.16 6.16a1 1 0 0 0 0 1.41l6.34 6.34a1 1 0 0 0 1.41 0l7.52-7.52a1 1 0 0 0 0-1.42l-1.42-1.1zM5 21h10v2H5v-2z" fill="#4fc3f7"/>
+                </svg>
+                <h3>Инструменты</h3>
+                <p>Кисть, ластик и заливка — всё необходимое для первого пиксель-арта уже под рукой.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-logo">▦ Piksel</span>
+            <p>Учебный проект. Сделано с любовью к пикселям, 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
